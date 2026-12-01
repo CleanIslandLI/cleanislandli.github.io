@@ -169,6 +169,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
 .price-list .leader { flex: 1; border-bottom: 2px dotted #BFCCDC; transform: translateY(-.3em); min-width: 1.5rem; }
 .price-list .price { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--harbor); }
 .price-list .price small { font-weight: 500; color: var(--slate); }
+@media (max-width: 560px) { .price-list .price { white-space: normal; text-align: right; } }
 
 /* ---------- process ---------- */
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; counter-reset: step; list-style: none; padding: 0; margin: 0; }
@@ -222,7 +223,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
 
 /* ---------- service detail ---------- */
 .detail { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
-@media (max-width: 900px) { .detail { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .detail { grid-template-columns: minmax(0, 1fr); } }
 .detail aside { position: sticky; top: 96px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 1.5rem; }
 .ticks { list-style: none; padding: 0; margin: 0 0 1.5rem; }
 .ticks li { position: relative; padding: .35rem 0 .35rem 1.9rem; }
@@ -244,7 +245,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
 
 /* ---------- booking ---------- */
 .book-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
-@media (max-width: 960px) { .book-layout { grid-template-columns: 1fr; } }
+@media (max-width: 960px) { .book-layout { grid-template-columns: minmax(0, 1fr); } }
 .progress { display: flex; gap: .5rem; list-style: none; padding: 0; margin: 0 0 2rem; counter-reset: p; }
 .progress li { flex: 1; counter-increment: p; font-size: .85rem; font-weight: 650; color: var(--slate); padding-top: .65rem; border-top: 4px solid var(--line); transition: border-color .3s, color .3s; }
 .progress li::before { content: counter(p) ". "; }
@@ -257,7 +258,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
 .svc-row { display: grid; grid-template-columns: auto 1fr auto; gap: .5rem 1rem; align-items: center; padding: .9rem 1rem; border: 1.5px solid var(--line); border-radius: var(--r-md); background: #fff; transition: border-color .15s, background-color .15s; }
 .svc-row.is-on { border-color: var(--bay); background: #F6FAFF; }
 .svc-row label { font-weight: 650; cursor: pointer; }
-.svc-row .rate { color: var(--slate); font-size: .88rem; white-space: nowrap; }
+.svc-row .rate { color: var(--slate); font-size: .88rem; white-space: nowrap; min-width: 0; }
 .svc-row .qty { grid-column: 2 / -1; display: none; gap: .5rem; align-items: center; flex-wrap: wrap; }
 .svc-row.is-on .qty { display: flex; }
 .svc-row .qty input { max-width: 150px; }
