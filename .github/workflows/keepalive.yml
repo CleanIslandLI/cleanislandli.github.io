@@ -11,6 +11,6 @@ jobs:
       - uses: actions/checkout@v4
       - name: Ping
         run: |
-          URL=$(grep -oE 'https://[a-z0-9]+\.supabase\.co' assets/js/config.js | head -1)
+          URL=$(grep -E 'projectUrl:' assets/js/config.js | grep -oE 'https://[a-z0-9]+\.supabase\.co' | head -1)
           if [ -z "$URL" ]; then echo "Backend not configured yet"; exit 0; fi
           curl -fsS -X POST -H "Content-Type: application/json" -d '{}' "$URL/functions/v1/api?action=catalog" > /dev/null && echo "pinged $URL"
